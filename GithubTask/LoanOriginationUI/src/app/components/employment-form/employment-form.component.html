@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="form-card">
+    <h2>Employment Details</h2>
+    <p class="subtitle">Please provide employment information</p>
+
+    <form (ngSubmit)="onSubmit()" class="employment-form">
+      <div class="form-group">
+        <label for="companyName">Company Name *</label>
+        <input
+          type="text"
+          id="companyName"
+          [(ngModel)]="employmentForm.companyName"
+          name="companyName"
+          placeholder="Enter company name"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="netIncome">Monthly Net Income *</label>
+          <div class="input-with-prefix">
+            <span class="prefix">$</span>
+            <input
+              type="number"
+              id="netIncome"
+              [(ngModel)]="employmentForm.netIncome"
+              name="netIncome"
+              placeholder="0.00"
+              class="form-control with-prefix"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastSalaryDate">Last Salary Date *</label>
+          <input
+            type="date"
+            id="lastSalaryDate"
+            [(ngModel)]="employmentForm.lastSalaryDate"
+            name="lastSalaryDate"
+            class="form-control"
+            required
+          />
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <div class="button-group">
+        <button 
+          type="button" 
+          class="btn-secondary"
+          (click)="onCancel()"
+          [disabled]="isSubmitting"
+        >
+          Cancel
+        </button>
+        
+        <button 
+          type="submit" 
+          class="btn-primary"
+          [disabled]="!isFormValid() || isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">Continue to Loan Application</span>
+          <span *ngIf="isSubmitting">Saving...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

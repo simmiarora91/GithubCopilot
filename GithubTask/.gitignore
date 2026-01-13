@@ -1,0 +1,33 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+*.dll
+*.pdb
+*.log
+.vs/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+dist/
+.angular/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+*.swp
+*.swo
+*~
+.idea/
+
+# Build outputs
+*.dll
+*.exe
+*.out
+*.app

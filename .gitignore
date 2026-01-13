@@ -1,0 +1,43 @@
+# .NET Core
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.pdb
+*.exe
+*.deps.json
+*.runtimeconfig.json
+
+# Visual Studio
+.vs/
+*.vsidx
+*.vspscc
+*.vsscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Node.js / Angular
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+.angular/
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Application specific
+*.log

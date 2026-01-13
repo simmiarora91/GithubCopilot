@@ -1,0 +1,90 @@
+<div class="container">
+  <div class="form-card">
+    <h2>Loan Application</h2>
+    <p class="subtitle">Calculate and apply for a loan</p>
+
+    <div *ngIf="isCalculating" class="loading-section">
+      <p>Calculating loan amounts...</p>
+    </div>
+
+    <div *ngIf="hasCalculated && !isCalculating" class="loan-form">
+      <div class="calculation-summary">
+        <h3>Loan Calculation Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="label">Monthly Net Income:</span>
+            <span class="value">${{ netIncome.toFixed(2) }}</span>
+          </div>
+          <div class="summary-item highlight">
+            <span class="label">Suggested Loan Amount:</span>
+            <span class="value suggested">${{ suggestedAmount.toFixed(2) }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Maximum Allowed:</span>
+            <span class="value">${{ maxAllowedAmount.toFixed(2) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="application-form">
+        <div class="form-group">
+          <label for="loanAmount">Requested Loan Amount *</label>
+          <div class="input-with-prefix">
+            <span class="prefix">$</span>
+            <input
+              type="number"
+              id="loanAmount"
+              [(ngModel)]="loanAmount"
+              name="loanAmount"
+              (ngModelChange)="onLoanAmountChange()"
+              class="form-control with-prefix"
+              min="0"
+              [max]="maxAllowedAmount"
+              step="0.01"
+              required
+            />
+          </div>
+          <small class="helper-text">
+            You can modify the loan amount, but it cannot exceed ${{ maxAllowedAmount.toFixed(2) }}
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes (Optional)</label>
+          <textarea
+            id="notes"
+            [(ngModel)]="notes"
+            name="notes"
+            placeholder="Add any additional notes or comments"
+            class="form-control"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div class="button-group">
+          <button 
+            type="button" 
+            class="btn-secondary"
+            (click)="onCancel()"
+            [disabled]="isSubmitting"
+          >
+            Cancel
+          </button>
+          
+          <button 
+            type="submit" 
+            class="btn-primary"
+            [disabled]="!isFormValid() || isSubmitting"
+          >
+            <span *ngIf="!isSubmitting">Submit Loan Application</span>
+            <span *ngIf="isSubmitting">Submitting...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

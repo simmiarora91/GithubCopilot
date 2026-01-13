@@ -1,0 +1,100 @@
+<div class="container">
+  <div *ngIf="isLoading" class="loading-section">
+    <p>Loading customer loan history...</p>
+  </div>
+
+  <div *ngIf="!isLoading && loanHistory" class="content">
+    <div class="header-section">
+      <div>
+        <h1>Customer Loan History</h1>
+        <div class="customer-info">
+          <h2>{{ loanHistory.customer.firstName }} {{ loanHistory.customer.lastName }}</h2>
+          <p><strong>Email:</strong> {{ loanHistory.customer.email }}</p>
+          <p><strong>Phone:</strong> {{ loanHistory.customer.phoneNumber }}</p>
+          <p><strong>DOB:</strong> {{ loanHistory.customer.dateOfBirth | date:'MM/dd/yyyy' }}</p>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button class="btn-secondary" (click)="onBackToSearch()">
+          ← Back to Search
+        </button>
+        <button class="btn-primary" (click)="onApplyNewLoan()">
+          Apply for New Loan
+        </button>
+      </div>
+    </div>
+
+    <div class="employment-section">
+      <h3>Employment History</h3>
+      <div *ngIf="loanHistory.employments.length === 0" class="empty-state">
+        <p>No employment records found</p>
+      </div>
+      <div *ngIf="loanHistory.employments.length > 0" class="employment-list">
+        <div 
+          *ngFor="let employment of loanHistory.employments" 
+          class="employment-card"
+          [class.active]="employment.isActive"
+        >
+          <div class="card-header">
+            <h4>{{ employment.companyName }}</h4>
+            <span *ngIf="employment.isActive" class="badge-active">Active</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Net Income:</strong> ${{ employment.netIncome.toFixed(2) }}/month</p>
+            <p><strong>Last Salary Date:</strong> {{ employment.lastSalaryDate | date:'MM/dd/yyyy' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loans-section">
+      <h3>Loan History ({{ loanHistory.loans.length }})</h3>
+      <div *ngIf="loanHistory.loans.length === 0" class="empty-state">
+        <p>No loan applications found</p>
+        <button class="btn-primary" (click)="onApplyNewLoan()">
+          Apply for First Loan
+        </button>
+      </div>
+      <div *ngIf="loanHistory.loans.length > 0" class="loans-list">
+        <div *ngFor="let loan of loanHistory.loans" class="loan-card">
+          <div class="loan-header">
+            <div>
+              <h4>Loan #{{ loan.id }}</h4>
+              <p class="loan-date">Applied: {{ loan.applicationDate | date:'MM/dd/yyyy, h:mm a' }}</p>
+            </div>
+            <span class="status-badge" [ngClass]="getStatusClass(loan.status)">
+              {{ loan.status }}
+            </span>
+          </div>
+          <div class="loan-details">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="label">Loan Amount:</span>
+                <span class="value">${{ loan.loanAmount.toFixed(2) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Suggested:</span>
+                <span class="value">${{ loan.suggestedAmount.toFixed(2) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Max Allowed:</span>
+                <span class="value">${{ loan.maxAllowedAmount.toFixed(2) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Net Income:</span>
+                <span class="value">${{ loan.netIncome.toFixed(2) }}</span>
+              </div>
+            </div>
+            <div *ngIf="loan.notes" class="loan-notes">
+              <strong>Notes:</strong> {{ loan.notes }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+</div>

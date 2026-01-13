@@ -1,0 +1,43 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Loan Origination System</h1>
+      <p>Employee Login</p>
+    </div>
+    
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="pin">Enter 4-Digit PIN</label>
+        <input
+          type="password"
+          id="pin"
+          class="pin-input"
+          [(ngModel)]="pin"
+          name="pin"
+          (input)="onPinInput($event)"
+          maxlength="4"
+          placeholder="••••"
+          [disabled]="isLoading"
+          required
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn-primary" 
+        [disabled]="pin.length !== 4 || isLoading"
+      >
+        <span *ngIf="!isLoading">Login</span>
+        <span *ngIf="isLoading">Logging in...</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p class="hint">Test PIN: 1234 or 5678</p>
+    </div>
+  </div>
+</div>

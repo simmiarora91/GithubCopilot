@@ -1,0 +1,100 @@
+<div class="container">
+  <div class="header">
+    <div class="welcome-section">
+      <h1>Welcome, {{ currentEmployee?.firstName }} {{ currentEmployee?.lastName }}!</h1>
+      <p>Search for a customer to apply for a loan</p>
+    </div>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="search-card">
+    <h2>Customer Search</h2>
+    
+    <form (ngSubmit)="onSearch()" class="search-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            [(ngModel)]="searchForm.firstName"
+            name="firstName"
+            placeholder="Enter first name"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input
+            type="text"
+            id="lastName"
+            [(ngModel)]="searchForm.lastName"
+            name="lastName"
+            placeholder="Enter last name"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="dateOfBirth">Date of Birth</label>
+          <input
+            type="date"
+            id="dateOfBirth"
+            [(ngModel)]="searchForm.dateOfBirth"
+            name="dateOfBirth"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button 
+          type="submit" 
+          class="btn-primary"
+          [disabled]="isSearching || (!searchForm.firstName && !searchForm.lastName && !searchForm.dateOfBirth)"
+        >
+          <span *ngIf="!isSearching">Search Customer</span>
+          <span *ngIf="isSearching">Searching...</span>
+        </button>
+        
+        <button 
+          type="button" 
+          class="btn-secondary"
+          (click)="onAddNewCustomer()"
+        >
+          Add New Customer
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="hasSearched" class="results-card">
+    <h3>Search Results ({{ searchResults.length }})</h3>
+    
+    <div *ngIf="searchResults.length === 0" class="no-results">
+      <p>No customers found matching your search criteria.</p>
+      <button class="btn-secondary" (click)="onAddNewCustomer()">
+        Add New Customer
+      </button>
+    </div>
+
+    <div *ngIf="searchResults.length > 0" class="results-list">
+      <div 
+        *ngFor="let customer of searchResults" 
+        class="customer-card"
+        (click)="onSelectCustomer(customer)"
+      >
+        <div class="customer-info">
+          <h4>{{ customer.firstName }} {{ customer.lastName }}</h4>
+          <p><strong>DOB:</strong> {{ customer.dateOfBirth | date:'MM/dd/yyyy' }}</p>
+          <p><strong>Email:</strong> {{ customer.email }}</p>
+          <p><strong>Phone:</strong> {{ customer.phoneNumber }}</p>
+        </div>
+        <div class="customer-actions">
+          <span class="view-link">View Details →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
